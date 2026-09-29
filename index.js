@@ -71,6 +71,8 @@ const commands = [
           { name: 'Dallas', value: 'dallas' },
           { name: 'Kalia', value: 'kalia' },
           { name: 'Emily', value: 'emily' },
+          { name: 'Hanna', value: 'hanna' },
+          { name: 'Olivia', value: 'olivia' },
           { name: 'IG reels', value: 'mark' }
         )
     )
@@ -134,6 +136,10 @@ client.on('interactionCreate', async interaction => {
     selectedVoiceId = process.env.EMILY_VOICE_ID;
   } else if (voiceOption === 'mark') {
     selectedVoiceId = process.env.MARK_VOICE_ID;
+  } else if (voiceOption === 'hanna') {
+    selectedVoiceId = process.env.HANNA_VOICE_ID;
+  } else if (voiceOption === 'olivia') {
+    selectedVoiceId = process.env.OLIVIA_VOICE_ID;
   } else {
     selectedVoiceId = process.env.FELICITY_VOICE_ID;
   }
