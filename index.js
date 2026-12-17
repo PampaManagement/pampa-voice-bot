@@ -106,11 +106,23 @@ client.on('interactionCreate', async interaction => {
 
   // Only voices from the current ElevenLabs account.
   // To add a model: add a choice above + a line here + its Railway variable.
-  const voices = {
-    chloe: process.env.CHLOE_VOICE_ID
+  const voiceNames = {
+    chloe: 'Chloe Luna'
   };
 
-  const selectedVoiceId = voices[voiceOption];
+  let selectedVoiceId = null;
+  try {
+    // Find the voice by its name in the ElevenLabs account (no IDs to copy)
+    const list = await axios.get('https://api.elevenlabs.io/v1/voices', {
+      headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY }
+    });
+    const match = list.data.voices.find(
+      v => v.name.toLowerCase() === voiceNames[voiceOption].toLowerCase()
+    );
+    selectedVoiceId = match ? match.voice_id : null;
+  } catch (e) {
+    console.error('Voice lookup failed:', e.response?.status || e.message);
+  }
   const text = rawText;
 
   if (!selectedVoiceId) {
