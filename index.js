@@ -65,15 +65,7 @@ const commands = [
         .setDescription('Choose the voice')
         .setRequired(true)
         .addChoices(
-          { name: 'Felicity', value: 'felicity' },
-          { name: 'Clovis', value: 'clovis' },
-          { name: 'Sarah', value: 'sarah' },
-          { name: 'Dallas', value: 'dallas' },
-          { name: 'Kalia', value: 'kalia' },
-          { name: 'Emily', value: 'emily' },
-          { name: 'Hanna', value: 'hanna' },
-          { name: 'Olivia', value: 'olivia' },
-          { name: 'IG reels', value: 'mark' }
+          { name: 'Chloe', value: 'chloe' }
         )
     )
     .addStringOption(option =>
@@ -112,36 +104,18 @@ client.on('interactionCreate', async interaction => {
   const voiceOption = interaction.options.getString('voice');
   const rawText = interaction.options.getString('text');
 
-  let text;
+  // Only voices from the current ElevenLabs account.
+  // To add a model: add a choice above + a line here + its Railway variable.
+  const voices = {
+    chloe: process.env.CHLOE_VOICE_ID
+  };
 
-  if (voiceOption === 'clovis') {
-    text = rawText;
-  } else if (voiceOption === 'mark') {
-    text = enhanceReels(rawText);
-  } else {
-    text = enhanceText(rawText);
-  }
+  const selectedVoiceId = voices[voiceOption];
+  const text = rawText;
 
-  let selectedVoiceId;
-
-  if (voiceOption === 'clovis') {
-    selectedVoiceId = process.env.CLOVIS_VOICE_ID;
-  } else if (voiceOption === 'sarah') {
-    selectedVoiceId = process.env.SARAH_VOICE_ID;
-  } else if (voiceOption === 'dallas') {
-    selectedVoiceId = process.env.DALLAS_VOICE_ID;
-  } else if (voiceOption === 'kalia') {
-    selectedVoiceId = process.env.KALIA_VOICE_ID;
-  } else if (voiceOption === 'emily') {
-    selectedVoiceId = process.env.EMILY_VOICE_ID;
-  } else if (voiceOption === 'mark') {
-    selectedVoiceId = process.env.MARK_VOICE_ID;
-  } else if (voiceOption === 'hanna') {
-    selectedVoiceId = process.env.HANNA_VOICE_ID;
-  } else if (voiceOption === 'olivia') {
-    selectedVoiceId = process.env.OLIVIA_VOICE_ID;
-  } else {
-    selectedVoiceId = process.env.FELICITY_VOICE_ID;
+  if (!selectedVoiceId) {
+    await interaction.editReply('This voice is not set up yet.');
+    return;
   }
 
   try {
@@ -157,10 +131,7 @@ client.on('interactionCreate', async interaction => {
 
       data: {
         text,
-        model_id:
-          voiceOption === 'clovis'
-            ? 'eleven_multilingual_v2'
-            : 'eleven_v3',
+        model_id: 'eleven_v3',
 
         voice_settings: {
           stability: 0.4,
