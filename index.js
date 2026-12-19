@@ -143,14 +143,9 @@ client.on('interactionCreate', async interaction => {
 
       data: {
         text,
-        model_id: 'eleven_v3',
-
-        voice_settings: {
-          stability: 0.4,
-          similarity_boost: 0.85,
-          style: 0.6,
-          use_speaker_boost: true
-        }
+        // Same model and settings as the ElevenLabs website test he approved
+        // (Eleven v4, the voice's own default settings, no style boost).
+        model_id: 'eleven_v4'
       },
 
       responseType: 'arraybuffer'
